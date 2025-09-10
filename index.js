@@ -90,23 +90,38 @@ app.get("/mark-attendance", async (req, res) => {
       }
   
       // 7. Send full details
+    //   res.json({
+    //     message: "Attendance marked successfully",
+    //     student: {
+    //       name: studentName,
+    //       htno: htno,
+    //     },
+    //     exam: {
+    //       course_code: validExam.courses.course_code,
+    //       course_name: validExam.courses.course_name,
+    //       type: validExam.exam_type,
+    //       date: validExam.exam_date,
+    //       start_time: validExam.start_time,
+    //       end_time: validExam.end_time,
+    //       venue: validExam.venue,
+    //     },
+    //     attendance: updated,
+    //   });
+
       res.json({
         message: "Attendance marked successfully",
-        student: {
-          name: studentName,
-          htno: htno,
-        },
-        exam: {
-          course_code: validExam.courses.course_code,
-          course_name: validExam.courses.course_name,
-          type: validExam.exam_type,
-          date: validExam.exam_date,
-          start_time: validExam.start_time,
-          end_time: validExam.end_time,
-          venue: validExam.venue,
-        },
-        attendance: updated,
+        student_name: studentName ,
+        htno: htno,
+        course_code: validExam.courses.course_code,
+        course_name: validExam.courses.course_name,
+        exam_type: validExam.exam_type,
+        exam_date: validExam.exam_date,
+        start_time: validExam.start_time,
+        end_time: validExam.end_time,
+        venue: validExam.venue,
+        attendance : updated.status
       });
+      
     } catch (err) {
       console.error(err);
       res.status(500).json({ error: "Internal Server Error" });
