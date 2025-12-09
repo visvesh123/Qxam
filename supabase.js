@@ -6,4 +6,4 @@ const supabaseKey = process.env.SUPABASE_KEY
 
 export const supabase = createClient(supabaseUrl, supabaseKey)
 
-
+console.log(supabase)
